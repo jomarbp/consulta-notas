@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de Nota Final — IESTP Luciano Castillo Colonna</title>
+<meta name="description" content="Consulta tu nota final por unidad didáctica con tu número de DNI.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-header">
+<div class="shell site-header__inner">
+<img class="site-header__logo" src="./assets/logo.png" alt="" width="56" height="56"
+onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'site-header__logo site-header__logo--fallback',textContent:'LCC','ariaHidden':'true'}))">
+<div class="site-header__text">
+<p class="site-header__eyebrow">Instituto de Educación Superior Tecnológico Público</p>
+<h1 class="site-header__title">Luciano Castillo Colonna</h1>
+</div>
+</div>
+</header>
+<main class="shell" id="main">
+<h2 class="page-title">Consulta de Nota Final</h2>
+<p class="page-sub">Selecciona tu unidad didáctica e ingresa tu número de DNI.</p>
+<section class="card" id="view-form" aria-labelledby="form-heading">
+<h3 class="sr-only" id="form-heading">Formulario de consulta</h3>
+<form id="query-form" novalidate>
+<fieldset class="field">
+<legend class="field__label">Unidad didáctica</legend>
+<div class="units" id="units" role="radiogroup" aria-describedby="units-error">
+<p class="units__loading">Cargando unidades didácticas…</p>
+</div>
+<p class="field__error" id="units-error" role="alert" hidden></p>
+</fieldset>
+<div class="field">
+<label class="field__label" for="dni">Número de DNI</label>
+<input class="field__input" id="dni" name="dni" type="text" inputmode="numeric"
+autocomplete="off" maxlength="8" placeholder="8 dígitos"
+aria-describedby="dni-hint dni-error">
+<p class="field__hint" id="dni-hint">Solo los 8 dígitos, sin puntos ni espacios.</p>
+<p class="field__error" id="dni-error" role="alert" hidden></p>
+</div>
+<button class="btn btn--primary" id="submit-btn" type="submit">
+<span class="btn__label">Consultar mi nota</span>
+<span class="btn__spinner" aria-hidden="true"></span>
+</button>
+<p class="form-note">La consulta se procesa en tu propio dispositivo. No se guarda ningún dato.</p>
+</form>
+</section>
+<section class="card result" id="view-result" hidden aria-labelledby="result-heading" tabindex="-1">
+<h3 class="sr-only" id="result-heading">Resultado de la consulta</h3>
+<p class="result__student" id="r-nombre"></p>
+<p class="result__dni">DNI <span id="r-dni"></span></p>
+<div class="result__unit">
+<p class="result__unit-name" id="r-unidad"></p>
+<p class="result__unit-meta" id="r-meta"></p>
+</div>
+<div class="score" id="r-score">
+<p class="score__caption">Nota final</p>
+<p class="score__value" id="r-nota"></p>
+<p class="score__words" id="r-letras"></p>
+<p class="score__badge" id="r-condicion"></p>
+</div>
+<dl class="detail">
+<div class="detail__row"><dt>Promedio</dt><dd id="r-promedio"></dd></div>
+<div class="detail__row"><dt>Módulo</dt><dd id="r-modulo"></dd></div>
+</dl>
+<button class="btn btn--ghost" id="reset-btn" type="button">Hacer otra consulta</button>
+</section>
+<p class="disclaimer">
+Documento informativo. El acta oficial de evaluación prevalece sobre esta consulta.
+</p>
+</main>
+<footer class="site-footer">
+<div class="shell">
+<p>IESTP «Luciano Castillo Colonna» — Desarrollo de Sistemas de Información</p>
+<p class="site-footer__year" id="footer-year"></p>
+</div>
+</footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>
