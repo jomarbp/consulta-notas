@@ -8,54 +8,42 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./assets/styles.css?v=20261209">
+<link rel="stylesheet" href="./assets/styles.css?v=consulta-2">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
-<header class="site-header">
-<div class="shell site-header__inner">
-<img class="site-header__logo" src="./assets/logo.png" alt="" width="56" height="56"
-onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'site-header__logo site-header__logo--fallback',textContent:'LCC','ariaHidden':'true'}))">
-<div class="site-header__text">
-<p class="site-header__eyebrow">Instituto de Educación Superior Tecnológico Público</p>
-<h1 class="site-header__title">Luciano Castillo Colonna</h1>
-</div>
-</div>
-</header>
-<main class="shell" id="main">
-<h2 class="page-title">Consulta de Nota Final</h2>
-<p class="page-sub">Consulta tus calificaciones de II, IV y VI semestre del período 2026-20.</p>
-<section class="card" id="view-form" aria-labelledby="form-heading">
-<h3 class="sr-only" id="form-heading">Formulario de consulta</h3>
+<header class="site-header"><div class="shell site-header__inner"><a class="brand" href="./" aria-label="Inicio, consulta de notas"><span class="brand__mark" aria-hidden="true">LCC<i></i></span><span><span class="brand__eyebrow">IESTP</span><span class="brand__name">Luciano Castillo Colonna</span></span></a><span class="portal-label"><i></i>Portal del estudiante</span></div></header>
+<main class="shell layout" id="main"><aside class="intro"><p class="eyebrow">DESARROLLO DE SISTEMAS DE INFORMACIÓN</p><h1>Consulta tus<br> <span>calificaciones.</span></h1><p class="intro__description">Tu nota y el detalle de tus evaluaciones, en un solo lugar. Elige tu semestre e ingresa tu DNI para comenzar.</p><div class="intro__rule" aria-hidden="true"></div><h2 class="aside-title">Una consulta en tres pasos</h2><ol class="steps"><li><span>1</span><div><strong>Elige tu período y semestre</strong><p>Selecciona la unidad que deseas consultar.</p></div></li><li><span>2</span><div><strong>Ingresa tu DNI</strong><p>Escribe los ocho dígitos de tu documento.</p></div></li><li><span>3</span><div><strong>Revisa tus calificaciones</strong><p>Encuentra tu resultado y las observaciones.</p></div></li></ol><details class="grading"><summary>¿Cómo se interpreta mi nota?</summary><dl><div><dt>13 a 20</dt><dd>Aprobado</dd></div><div><dt>7 a 12</dt><dd>Recuperación</dd></div><div><dt>Menos de 7</dt><dd>Sin derecho a recuperación</dd></div></dl><p>Un resultado provisional conserva los pendientes indicados. DPI significa desaprobado por inasistencia.</p></details></aside><div class="workspace"><section class="card" id="view-form" aria-labelledby="form-heading">
+<div class="card__heading"><div><p class="eyebrow">CONSULTA PERSONAL</p><h2 id="form-heading">Encuentra tus notas</h2></div><span class="card__symbol" aria-hidden="true">↗</span></div>
 <form id="query-form" novalidate>
 <div class="field">
-<label class="field__label" for="periodo">Período académico</label>
+<label class="field__label" for="periodo"><span class="field__number">01</span> Período académico</label>
 <select class="field__input" id="periodo"><option value="2026-20">2026-20</option><option value="anteriores">Registros anteriores</option></select>
 </div>
 <fieldset class="field">
-<legend class="field__label">Unidad didáctica</legend>
+<legend class="field__label"><span class="field__number">02</span> Semestre y unidad didáctica</legend>
 <div class="units" id="units" role="radiogroup" aria-describedby="units-error">
 <p class="units__loading">Cargando unidades didácticas…</p>
 </div>
 <p class="field__error" id="units-error" role="alert" hidden></p>
 </fieldset>
 <div class="field">
-<label class="field__label" for="dni">Número de DNI</label>
+<label class="field__label" for="dni"><span class="field__number">03</span> Número de DNI</label>
 <input class="field__input" id="dni" name="dni" type="text" inputmode="numeric"
-autocomplete="off" maxlength="8" placeholder="8 dígitos"
+autocomplete="off" maxlength="8" placeholder="Ingresa los 8 dígitos"
 aria-describedby="dni-hint dni-error">
-<p class="field__hint" id="dni-hint">Solo los 8 dígitos, sin puntos ni espacios.</p>
+<p class="field__hint" id="dni-hint">Sin puntos, guiones ni espacios.</p>
 <p class="field__error" id="dni-error" role="alert" hidden></p>
 </div>
-<button class="btn btn--primary" id="submit-btn" type="submit">
+<button class="btn btn--primary" id="submit-btn" type="submit" disabled>
 <span class="btn__label">Consultar mi nota</span>
-<span class="btn__spinner" aria-hidden="true"></span>
+<span class="btn__arrow" aria-hidden="true">→</span><span class="btn__spinner" aria-hidden="true"></span>
 </button>
-<p class="form-note">La consulta se procesa en tu propio dispositivo. No se guarda ningún dato.</p>
+<p class="form-note">Tu consulta se procesa en este dispositivo.</p>
 </form>
 </section>
 <section class="card result" id="view-result" hidden aria-labelledby="result-heading" tabindex="-1">
-<h3 class="sr-only" id="result-heading">Resultado de la consulta</h3>
+<div class="result__heading"><h2 class="eyebrow" id="result-heading">RESULTADO DE TU CONSULTA</h2><span class="result__dot" aria-hidden="true"></span></div>
 <p class="result__student" id="r-nombre"></p>
 <p class="result__dni">DNI <span id="r-dni"></span></p>
 <div class="result__unit">
@@ -64,7 +52,7 @@ aria-describedby="dni-hint dni-error">
 </div>
 <div class="score" id="r-score">
 <p class="score__caption" id="r-caption">Nota final</p>
-<p class="score__value" id="r-nota"></p>
+<div class="score__number"><p class="score__value" id="r-nota"></p><span class="score__max" id="r-max">/ 20</span></div>
 <p class="score__words" id="r-letras"></p>
 <p class="score__badge" id="r-condicion"></p>
 <p class="result__notice" id="r-estado" hidden></p>
@@ -74,20 +62,12 @@ aria-describedby="dni-hint dni-error">
 <div class="detail__row" id="r-recuperacion-row" hidden><dt>Recuperación</dt><dd id="r-recuperacion"></dd></div>
 <div class="detail__row" id="r-modulo-row"><dt>Módulo</dt><dd id="r-modulo"></dd></div>
 </dl>
-<dl class="detail" id="r-componentes" aria-label="Detalle de calificaciones" hidden></dl>
-<button class="btn btn--ghost" id="reset-btn" type="button">Hacer otra consulta</button>
+<section class="evaluations" id="r-componentes-section" hidden><h3>Detalle de evaluaciones</h3><dl class="detail" id="r-componentes" hidden></dl></section>
+<button class="btn btn--ghost" id="reset-btn" type="button"><span aria-hidden="true">←</span> Hacer otra consulta</button>
 </section>
-<p class="disclaimer">
-Documento informativo. El acta oficial de evaluación prevalece sobre esta consulta.
-</p>
-<p class="disclaimer">Menos de 7: sin derecho a recuperación. De 7 a 12: recuperación. De 13 a 20: aprobado. Los resultados provisionales están sujetos a los pendientes indicados.</p>
+<p class="help-note">¿No encuentras tu registro? Revisa el período y semestre seleccionados o comunícate con tu docente.</p></div>
 </main>
-<footer class="site-footer">
-<div class="shell">
-<p>IESTP «Luciano Castillo Colonna» — Desarrollo de Sistemas de Información</p>
-<p class="site-footer__year" id="footer-year"></p>
-</div>
-</footer>
-<script src="./assets/app.js?v=20261209"></script>
+<footer class="site-footer"><div class="shell site-footer__inner"><p>IESTP «Luciano Castillo Colonna»<span>Documento informativo. El acta oficial de evaluación prevalece sobre esta consulta.</span></p><p id="footer-year"></p></div></footer>
+<script src="./assets/app.js?v=consulta-2"></script>
 </body>
 </html>

@@ -141,6 +141,7 @@ nodo.textContent = "";
 if (campo) campo.removeAttribute("aria-invalid");
 }
 function ocupado(activo) {
+el.form.setAttribute("aria-busy", String(activo));
 el.submit.disabled = activo;
 el.submit.classList.toggle("is-busy", activo);
 el.submit.querySelector(".btn__label").textContent = activo
@@ -165,8 +166,11 @@ if (i === 0) input.checked = true;
 const box = document.createElement("span");
 box.className = "unit__box";
 const dot = document.createElement("span");
-dot.className = "unit__dot";
+dot.className = "unit__semester";
+dot.textContent = u.semestre;
+dot.setAttribute("aria-hidden", "true");
 const texto = document.createElement("span");
+texto.className = "unit__copy";
 const nombre = document.createElement("span");
 nombre.className = "unit__name";
 nombre.textContent = u.unidad;
@@ -177,6 +181,11 @@ texto.appendChild(nombre);
 texto.appendChild(meta);
 box.appendChild(dot);
 box.appendChild(texto);
+const check = document.createElement("span");
+check.className = "unit__check";
+check.textContent = "✓";
+check.setAttribute("aria-hidden", "true");
+box.appendChild(check);
 label.appendChild(input);
 label.appendChild(box);
 el.units.appendChild(label);
@@ -199,6 +208,7 @@ $("r-unidad").textContent = unidad.unidad;
 $("r-meta").textContent = periodo(unidad) + " · " + unidad.programa;
 $("r-caption").textContent = dpi ? "Situación académica" : provisional ? "Promedio provisional" : datos.recuperacion != null ? "Nota final tras recuperación" : "Nota final";
 $("r-nota").textContent = dpi ? "DPI" : String(nota);
+$("r-max").hidden = dpi;
 $("r-letras").textContent = dpi ? "Desaprobado por inasistencia" : datos.letras;
 $("r-condicion").textContent = condicion + (provisional && !dpi ? " (provisional)" : "");
 $("r-promedio").textContent = typeof datos.promedio === "number" ? datos.promedio.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2}) : String(datos.promedio ?? "Sin nota");
@@ -217,6 +227,7 @@ const dd = document.createElement("dd");dd.textContent = typeof c.nota === "numb
 row.append(dt,dd);detalle.append(row);
 });
 detalle.hidden = !detalle.children.length;
+$("r-componentes-section").hidden = detalle.hidden;
 $("r-score").classList.toggle("score--fail", !aprobado);
 $("r-score").classList.toggle("score--pending", provisional && !dpi);
 el.viewForm.hidden = true;
@@ -294,6 +305,7 @@ return;
 try {
 const db = await App.store.load();
 pintarUnidades(db.unidades);
+el.submit.disabled = false;
 $("periodo").addEventListener("change",()=>{pintarUnidades(db.unidades);limpiarError(el.unitsError);});
 el.year.textContent = db.actualizado ? "Notas actualizadas el " + db.actualizado : "";
 const inst = App.store.institucion();
