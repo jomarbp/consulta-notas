@@ -204,7 +204,7 @@ $("r-condicion").textContent = condicion + (provisional && !dpi ? " (provisional
 $("r-promedio").textContent = typeof datos.promedio === "number" ? datos.promedio.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2}) : String(datos.promedio ?? "Sin nota");
 $("r-modulo").textContent = unidad.modulo || "No consignado en el registro";
 $("r-modulo-row").hidden = !unidad.modulo;
-$("r-estado").textContent = datos.pendiente || (datos.recuperacion != null ? "Recuperación registrada por el docente tras la exposición. El promedio anterior se conserva como antecedente." : "");
+$("r-estado").textContent = datos.pendiente || datos.ajuste || (datos.recuperacion != null ? "Recuperación registrada por el docente tras la exposición. El promedio anterior se conserva como antecedente." : "");
 $("r-estado").hidden = !$("r-estado").textContent;
 $("r-recuperacion-row").hidden = datos.recuperacion == null;
 $("r-recuperacion").textContent = datos.recuperacion == null ? "" : String(datos.recuperacion);
