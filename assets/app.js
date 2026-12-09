@@ -223,7 +223,7 @@ detalle.textContent = "";
 (datos.componentes || []).forEach(c => {
 const row = document.createElement("div");row.className = "detail__row";
 const dt = document.createElement("dt");dt.textContent = c.actividad;
-const dd = document.createElement("dd");dd.textContent = typeof c.nota === "number" ? String(c.nota) : "Sin calificación identificada";
+const dd = document.createElement("dd");dd.textContent = typeof c.nota === "number" ? c.nota.toLocaleString("es-PE",{maximumFractionDigits:2}) : "Sin calificación identificada";
 row.append(dt,dd);detalle.append(row);
 });
 detalle.hidden = !detalle.children.length;
