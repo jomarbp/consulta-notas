@@ -148,11 +148,12 @@ el.submit.querySelector(".btn__label").textContent = activo
 : "Consultar mi nota";
 }
 function periodo(u) {
-return "Semestre " + u.semestre + " · " + u.anio;
+return "Semestre " + u.semestre + " · " + (u.periodo || u.anio);
 }
 function pintarUnidades(unidades) {
 el.units.textContent = "";
-unidades.forEach(function (u, i) {
+const seleccion = $("periodo").value;
+unidades.filter(u => seleccion === "anteriores" ? !u.periodo : u.periodo === seleccion).forEach(function (u, i) {
 const label = document.createElement("label");
 label.className = "unit";
 const input = document.createElement("input");
@@ -171,7 +172,7 @@ nombre.className = "unit__name";
 nombre.textContent = u.unidad;
 const meta = document.createElement("span");
 meta.className = "unit__meta";
-meta.textContent = u.modulo + " · " + periodo(u);
+meta.textContent = (u.modulo ? u.modulo + " · " : "") + periodo(u);
 texto.appendChild(nombre);
 texto.appendChild(meta);
 box.appendChild(dot);
@@ -187,17 +188,37 @@ return marcado ? marcado.value : null;
 }
 function pintarResultado(datos, unidad, dni) {
 const minima = App.store.escala().aprobatoria;
-const aprobado = datos.notaFinal >= minima;
+const provisional = datos.estado === "Provisional";
+const dpi = datos.condicion === "DPI";
+const nota = datos.notaFinal ?? datos.promedioRedondeado;
+const aprobado = !dpi && nota >= minima;
+const condicion = dpi ? "DPI" : aprobado ? "Aprobado" : nota >= 7 ? "Recuperación" : "Sin derecho a recuperación";
 $("r-nombre").textContent = datos.nombre;
 $("r-dni").textContent = dni;
 $("r-unidad").textContent = unidad.unidad;
 $("r-meta").textContent = periodo(unidad) + " · " + unidad.programa;
-$("r-nota").textContent = String(datos.notaFinal);
-$("r-letras").textContent = datos.letras;
-$("r-condicion").textContent = aprobado ? "Aprobado" : "Desaprobado";
-$("r-promedio").textContent = String(datos.promedio);
-$("r-modulo").textContent = unidad.modulo;
+$("r-caption").textContent = dpi ? "Situación académica" : provisional ? "Promedio provisional" : datos.recuperacion != null ? "Nota final tras recuperación" : "Nota final";
+$("r-nota").textContent = dpi ? "DPI" : String(nota);
+$("r-letras").textContent = dpi ? "Desaprobado por inasistencia" : datos.letras;
+$("r-condicion").textContent = condicion + (provisional && !dpi ? " (provisional)" : "");
+$("r-promedio").textContent = typeof datos.promedio === "number" ? datos.promedio.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2}) : String(datos.promedio ?? "Sin nota");
+$("r-modulo").textContent = unidad.modulo || "No consignado en el registro";
+$("r-modulo-row").hidden = !unidad.modulo;
+$("r-estado").textContent = datos.pendiente || (datos.recuperacion != null ? "Recuperación registrada por el docente tras la exposición. El promedio anterior se conserva como antecedente." : "");
+$("r-estado").hidden = !$("r-estado").textContent;
+$("r-recuperacion-row").hidden = datos.recuperacion == null;
+$("r-recuperacion").textContent = datos.recuperacion == null ? "" : String(datos.recuperacion);
+const detalle = $("r-componentes");
+detalle.textContent = "";
+(datos.componentes || []).forEach(c => {
+const row = document.createElement("div");row.className = "detail__row";
+const dt = document.createElement("dt");dt.textContent = c.actividad;
+const dd = document.createElement("dd");dd.textContent = typeof c.nota === "number" ? String(c.nota) : "Sin calificación identificada";
+row.append(dt,dd);detalle.append(row);
+});
+detalle.hidden = !detalle.children.length;
 $("r-score").classList.toggle("score--fail", !aprobado);
+$("r-score").classList.toggle("score--pending", provisional && !dpi);
 el.viewForm.hidden = true;
 el.viewResult.hidden = false;
 el.viewResult.focus();
@@ -254,7 +275,6 @@ ocupado(false);
 }
 }
 async function iniciar() {
-el.year.textContent = "Consulta generada el " + new Date().toLocaleDateString("es-PE");
 el.dni.addEventListener("input", function () {
 const limpio = el.dni.value.replace(/\D/g, "").slice(0, 8);
 if (limpio !== el.dni.value) el.dni.value = limpio;
@@ -274,6 +294,8 @@ return;
 try {
 const db = await App.store.load();
 pintarUnidades(db.unidades);
+$("periodo").addEventListener("change",()=>{pintarUnidades(db.unidades);limpiarError(el.unitsError);});
+el.year.textContent = db.actualizado ? "Notas actualizadas el " + db.actualizado : "";
 const inst = App.store.institucion();
 if (inst.nombre) document.title = "Consulta de Nota Final — " + inst.nombre;
 } catch (error) {

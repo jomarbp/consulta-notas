@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/styles.css?v=20261209">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -24,10 +24,14 @@ onerror="this.replaceWith(Object.assign(document.createElement('span'),{classNam
 </header>
 <main class="shell" id="main">
 <h2 class="page-title">Consulta de Nota Final</h2>
-<p class="page-sub">Selecciona tu unidad didáctica e ingresa tu número de DNI.</p>
+<p class="page-sub">Consulta tus calificaciones de II, IV y VI semestre del período 2026-20.</p>
 <section class="card" id="view-form" aria-labelledby="form-heading">
 <h3 class="sr-only" id="form-heading">Formulario de consulta</h3>
 <form id="query-form" novalidate>
+<div class="field">
+<label class="field__label" for="periodo">Período académico</label>
+<select class="field__input" id="periodo"><option value="2026-20">2026-20</option><option value="anteriores">Registros anteriores</option></select>
+</div>
 <fieldset class="field">
 <legend class="field__label">Unidad didáctica</legend>
 <div class="units" id="units" role="radiogroup" aria-describedby="units-error">
@@ -59,20 +63,24 @@ aria-describedby="dni-hint dni-error">
 <p class="result__unit-meta" id="r-meta"></p>
 </div>
 <div class="score" id="r-score">
-<p class="score__caption">Nota final</p>
+<p class="score__caption" id="r-caption">Nota final</p>
 <p class="score__value" id="r-nota"></p>
 <p class="score__words" id="r-letras"></p>
 <p class="score__badge" id="r-condicion"></p>
+<p class="result__notice" id="r-estado" hidden></p>
 </div>
 <dl class="detail">
 <div class="detail__row"><dt>Promedio</dt><dd id="r-promedio"></dd></div>
-<div class="detail__row"><dt>Módulo</dt><dd id="r-modulo"></dd></div>
+<div class="detail__row" id="r-recuperacion-row" hidden><dt>Recuperación</dt><dd id="r-recuperacion"></dd></div>
+<div class="detail__row" id="r-modulo-row"><dt>Módulo</dt><dd id="r-modulo"></dd></div>
 </dl>
+<dl class="detail" id="r-componentes" aria-label="Detalle de calificaciones" hidden></dl>
 <button class="btn btn--ghost" id="reset-btn" type="button">Hacer otra consulta</button>
 </section>
 <p class="disclaimer">
 Documento informativo. El acta oficial de evaluación prevalece sobre esta consulta.
 </p>
+<p class="disclaimer">Menos de 7: sin derecho a recuperación. De 7 a 12: recuperación. De 13 a 20: aprobado. Los resultados provisionales están sujetos a los pendientes indicados.</p>
 </main>
 <footer class="site-footer">
 <div class="shell">
@@ -80,6 +88,6 @@ Documento informativo. El acta oficial de evaluación prevalece sobre esta consu
 <p class="site-footer__year" id="footer-year"></p>
 </div>
 </footer>
-<script src="./assets/app.js"></script>
+<script src="./assets/app.js?v=20261209"></script>
 </body>
 </html>
