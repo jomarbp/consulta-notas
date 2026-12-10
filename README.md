@@ -24,4 +24,4 @@ node scripts/update-grades.mjs /ruta/privada/registros.json
 
 Cada curso incluye `course`, `module` y `students`. Cada estudiante contiene DNI, nombre, los indicadores consolidados, promedio exacto, promedio redondeado, nota final, recuperación y condición. El generador comprueba que la nota final corresponda al promedio de los indicadores o a la recuperación registrada.
 
-El generador conserva los períodos anteriores y utiliza el formato PBKDF2-SHA256 y AES-GCM compatible con el navegador. Las actividades de origen se conservan en los registros privados; el portal muestra únicamente las notas por indicador. GitHub Pages publica la rama `main` desde la raíz.
+El generador conserva los períodos anteriores y utiliza el formato PBKDF2-SHA256 y AES-GCM compatible con el navegador. Las actividades de origen se conservan en los registros privados; el portal muestra únicamente la nota final, su descripción en letras y la condición; las notas por indicador no se publican. GitHub Pages publica la rama `main` desde la raíz.

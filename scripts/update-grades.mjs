@@ -24,7 +24,7 @@ for(const [sem,course] of Object.entries(input).filter(([sem])=>!process.argv[3]
   const material=pbkdf2Sync(r.dni,Buffer.from(unit.salt,'base64'),db.kdf.iter,db.kdf.dkBits/8,'sha256');
   const hash=p=>createHash('sha256').update(Buffer.concat([Buffer.from(p),material])).digest();
   const id=hash('lcc-lookup-v1').toString('hex'),key=hash('lcc-aeskey-v1'),iv=randomBytes(12);
-  const payload={nombre:r.name,promedio:average,promedioRedondeado:rounded,notaFinal:final,letras:names[final],condicion:condition,estado:'Oficial',recuperacion:r.recovery??null,componentes:indicators.map((nota,i)=>({actividad:`Indicador I.${i+1}`,nota}))};
+  const payload={nombre:r.name,promedio:average,promedioRedondeado:rounded,notaFinal:final,letras:names[final],condicion:condition,estado:'Oficial',recuperacion:r.recovery??null};
   const cipher=createCipheriv('aes-256-gcm',key,iv);cipher.setAAD(Buffer.from(unit.id));
   const encrypted=Buffer.concat([cipher.update(JSON.stringify(payload),'utf8'),cipher.final(),cipher.getAuthTag()]);
   if(unit.registros[id])throw Error('Identificador duplicado');
