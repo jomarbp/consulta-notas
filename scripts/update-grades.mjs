@@ -32,6 +32,6 @@ for(const [sem,course] of Object.entries(input).filter(([sem])=>!process.argv[3]
  }
  fresh.push(unit);
 }
-db.unidades=[...db.unidades.map(u=>fresh.find(f=>f.id===u.id)||u),...fresh.filter(f=>!db.unidades.some(u=>u.id===f.id))];db.actualizado='09/12/2026';
+db.unidades=[...db.unidades.map(u=>fresh.find(f=>f.id===u.id)||u),...fresh.filter(f=>!db.unidades.some(u=>u.id===f.id))];db.actualizado=new Date().toLocaleDateString('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'2-digit',year:'numeric'});
 await fs.writeFile(target,JSON.stringify(db));
 console.log('Actualizados:',fresh.map(u=>`${u.semestre}: ${u.total}`).join(', '));
