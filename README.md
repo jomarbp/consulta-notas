@@ -2,7 +2,7 @@
 
 Consulta por DNI de las unidades didácticas del IESTP Luciano Castillo Colonna.
 
-El período 2026-20 incluye Gestión de Base de Datos (II, 26 alumnos), Desarrollo de Aplicaciones Móviles (IV, 24 alumnos) y Gestión de Servicios de TI (VI, 19 alumnos). Los registros anteriores se conservan en una opción independiente.
+El período 2026-20 incluye Gestión de Base de Datos (II, 26 alumnos) y Gestión de Servicios de TI (VI, 19 alumnos). Desarrollo de Aplicaciones Móviles (IV) se retiró temporalmente hasta publicar sus promedios; al regenerarla con `update-grades.mjs ... IV` vuelve a aparecer. Los registros anteriores se conservan en una opción independiente.
 
 ## Criterios
 
